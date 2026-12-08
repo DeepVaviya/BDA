@@ -1,0 +1,36 @@
+CREATE DATABASE IF NOT EXISTS emp;
+SHOW DATABASES;
+USE emp;
+
+DROP TABLE IF EXISTS cust_data;
+
+CREATE TABLE cust_data (
+    id INT,
+    name STRING,
+    dept STRING,
+    salary DOUBLE
+)
+ROW FORMAT DELIMITED
+FIELDS TERMINATED BY ','
+STORED AS TEXTFILE;
+
+SHOW TABLES;
+
+INSERT INTO TABLE cust_data VALUES
+(1, 'Rahul', 'IT', 50000.0),
+(2, 'Amit', 'HR', 35000.0),
+(3, 'Priya', 'Sales', 45000.0);
+
+SELECT * FROM cust_data;
+DESCRIBE cust_data;
+DESCRIBE FORMATTED cust_data;
+SELECT COUNT(*) FROM cust_data;
+
+SELECT MAX(salary)
+FROM cust_data
+WHERE salary > 30000;
+
+SHOW DATABASES;
+USE emp;
+SHOW TABLES;
+SELECT * FROM cust_data;
